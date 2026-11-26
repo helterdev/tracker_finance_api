@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
 class UserBase(BaseModel):
-    """Atributos comunes compartidos entre creación y lectura de usuario."""
+    """Common attributes shared between user creation and reading."""
 
     email: EmailStr
 
@@ -13,13 +13,20 @@ class UserBase(BaseModel):
 
 
 class UserCreate(UserBase):
-    """Esquema para el registro de un nuevo usuario (POST /auth/register)."""
+    """Schema for registering a new user (POST /auth/register)."""
 
     password: str = Field(..., min_length=8, max_length=128)
 
 
+class UserLogin(BaseModel):
+    """Schema for logging in with JSON credentials (POST /auth/login)."""
+
+    email: EmailStr
+    password: str = Field(..., min_length=8, max_length=128)
+
+
 class UserUpdate(BaseModel):
-    """Esquema para actualizar datos parciales del perfil (PATCH)."""
+    """Schema for partially updating a user's profile (PATCH)."""
 
     email: EmailStr | None = None
     full_name: str | None = Field(default=None, max_length=150)
@@ -27,7 +34,7 @@ class UserUpdate(BaseModel):
 
 
 class UserResponse(UserBase):
-    """Esquema seguro de salida HTTP (lo que la API devuelve al cliente)."""
+    """Safe HTTP output schema returned to the client."""
 
     model_config = ConfigDict(from_attributes=True)
 

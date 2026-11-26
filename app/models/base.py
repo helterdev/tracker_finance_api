@@ -7,12 +7,12 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 
 def utc_now() -> datetime:
-    """Retorna la fecha y hora actual en UTC con zona horaria explícita."""
+    """Return the current UTC datetime with explicit timezone info."""
     return datetime.now(UTC)
 
 
 class UUIDTimestampMixin:
-    """Mixin reutilizable que añade clave primaria UUIDv4 y auditoría temporal en UTC."""
+    """Reusable mixin providing a UUIDv4 primary key and UTC audit timestamps."""
 
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),

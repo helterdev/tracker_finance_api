@@ -8,20 +8,20 @@ from app.schemas.user import UserCreate
 
 
 def get_user_by_email(db: Session, email: str) -> User | None:
-    """Busca un usuario por email usando sintaxis SQLAlchemy 2.0."""
+    """Find a user by email using SQLAlchemy 2.0 syntax."""
     stmt = select(User).where(User.email == email)
-    return db.scalar(stmt)  # Retorna la entidad User o None
+    return db.scalar(stmt)  # Returns the User entity or None
 
 
 def register_user(db: Session, user_in: UserCreate) -> User:
-    """Registra un nuevo usuario validando que el email no esté en uso."""
+    """Register a new user after ensuring the email is not already in use."""
     if get_user_by_email(db, user_in.email):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="El correo electrónico ya está registrado.",
+            detail="The email address is already registered.",
         )
 
-    # Nunca guardamos user_in.password; guardamos su hash Argon2
+    # Never store user_in.password directly; store its Argon2 hash
     user = User(
         email=user_in.email,
         hashed_password=get_password_hash(user_in.password),
@@ -34,21 +34,21 @@ def register_user(db: Session, user_in: UserCreate) -> User:
 
 
 def authenticate_user(db: Session, email: str, password: str) -> User:
-    """Verifica credenciales y estado activo del usuario para el login."""
+    """Verify credentials and active status for user login."""
     user = get_user_by_email(db, email)
 
-    # Mismo mensaje de error si falla email o password para evitar enumeración de usuarios
+    # Use the same error message for invalid email or password to prevent user enumeration
     if not user or not verify_password(password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Credenciales incorrectas.",
+            detail="Incorrect credentials.",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
     if not user.is_active:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Usuario inactivo.",
+            detail="Inactive user.",
         )
 
     return user

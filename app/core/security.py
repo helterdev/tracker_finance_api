@@ -13,18 +13,19 @@ password_hash = PasswordHash.recommended()
 
 
 def get_password_hash(password: str) -> str:
-    """Genera un hash seguro (Argon2) a partir de una contraseña en texto plano."""
+    """Generate a secure Argon2 hash from a plain-text password."""
     return password_hash.hash(password)
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Verifica si una contraseña en texto plano coincide con su hash almacenado."""
+    """Verify whether a plain-text password matches its stored hash."""
     return password_hash.verify(plain_password, hashed_password)
 
 
 def create_access_token(
     subject: str | uuid.UUID, expires_delta: timedelta | None = None
 ) -> str:
+    """Create a signed JWT access token for the given subject."""
     now = utc_now()
     if expires_delta:
         expire = now + expires_delta
@@ -39,5 +40,5 @@ def create_access_token(
 
 
 def decode_access_token(token: str) -> dict[str, object]:
-    """Decodifica y valida la firma y expiración de un token JWT."""
+    """Decode and validate the signature and expiration of a JWT token."""
     return jwt.decode(token, settings.SECRET_KEY, algorithms=[ALGORITHM])

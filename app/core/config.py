@@ -5,7 +5,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Configuración global de la aplicación validada con Pydantic Settings."""
+    """Global application configuration validated with Pydantic Settings."""
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     @computed_field
     @property
     def DATABASE_URL(self) -> str:
-        """Construye la URL de conexión a PostgreSQL dinámicamente desde las variables del .env."""
+        """Build the PostgreSQL connection URL dynamically from .env variables."""
         return (
             f"postgresql+psycopg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}"
             f"@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
@@ -35,7 +35,7 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    """Retorna una instancia en caché de la configuración para no releer el disco en cada petición."""
+    """Return a cached settings instance to avoid re-reading disk on every request."""
     return Settings()
 
 

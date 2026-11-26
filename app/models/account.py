@@ -10,7 +10,7 @@ from app.models.base import UUIDTimestampMixin
 
 
 class Account(UUIDTimestampMixin, Base):
-    """Cuenta financiera perteneciente a un usuario (ej. Banco, Efectivo, Ahorros)."""
+    """Financial account belonging to a user (e.g., Bank, Cash, Savings)."""
     __tablename__ = "accounts"
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),

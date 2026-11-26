@@ -20,11 +20,11 @@ SessionLocal = sessionmaker(
 
 
 class Base(DeclarativeBase):
-    """Clase base declarativa de SQLAlchemy 2.0 para todos los modelos ORM."""
+    """SQLAlchemy 2.0 declarative base class for all ORM models."""
 
 
 def get_db() -> Generator[Session]:
-    """Dependencia de FastAPI que provee una sesión de BD por petición y la cierra al finalizar."""
+    """FastAPI dependency that yields a DB session per request and closes it afterwards."""
     db = SessionLocal()
     try:
         yield db

@@ -1,6 +1,6 @@
 import jwt
 from fastapi import Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
@@ -9,26 +9,26 @@ from app.core.security import decode_access_token
 from app.models.user import User
 from app.schemas.token import TokenPayload
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
+security_scheme = HTTPBearer()
 
-# Dependencias preinstanciadas a nivel de módulo
+# Module-level pre-instantiated dependencies
 DB_DEPENDENCY = Depends(get_db)
-TOKEN_DEPENDENCY = Depends(oauth2_scheme)
+TOKEN_DEPENDENCY = Depends(security_scheme)
 
 
 def get_current_user(
     db: Session = DB_DEPENDENCY,
-    token: str = TOKEN_DEPENDENCY,
+    credentials: HTTPAuthorizationCredentials = TOKEN_DEPENDENCY,
 ) -> User:
-    """Valida el JWT Bearer y retorna el usuario autenticado."""
+    """Validate the Bearer JWT and return the authenticated user."""
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="No se pudieron validar las credenciales.",
+        detail="Could not validate credentials.",
         headers={"WWW-Authenticate": "Bearer"},
     )
 
     try:
-        payload = decode_access_token(token)
+        payload = decode_access_token(credentials.credentials)
         token_data = TokenPayload.model_validate(payload)
     except jwt.InvalidTokenError, ValidationError:
         raise credentials_exception
@@ -40,7 +40,7 @@ def get_current_user(
     if not user.is_active:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Usuario inactivo.",
+            detail="Inactive user.",
         )
 
     return user

@@ -12,7 +12,7 @@ from app.models.base import UUIDTimestampMixin, utc_now
 
 
 class TransactionType(StrEnum):
-    """Tipos de movimiento financiero."""
+    """Types of financial transactions."""
 
     INCOME = "INCOME"
     EXPENSE = "EXPENSE"
@@ -20,7 +20,7 @@ class TransactionType(StrEnum):
 
 
 class Transaction(UUIDTimestampMixin, Base):
-    """Registro de un movimiento monetario (ingreso, gasto o transferencia)."""
+    """Record of a monetary movement (income, expense, or transfer)."""
 
     __tablename__ = "transactions"
 

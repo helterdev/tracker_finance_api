@@ -1,11 +1,12 @@
 from sqlalchemy import Boolean, String
 from sqlalchemy.orm import Mapped, mapped_column
+
 from app.core.database import Base
 from app.models.base import UUIDTimestampMixin
 
 
 class User(UUIDTimestampMixin, Base):
-    """Entidad de Usuario del sistema."""
+    """System user entity."""
 
     __tablename__ = "users"
     email: Mapped[str] = mapped_column(

@@ -34,15 +34,15 @@ Garantizar que cada petición esté autenticada y preparada para el aislamiento 
 - [x] **1.3. Esquemas Pydantic v2 de Autenticación y Usuario**:
   - [x] Crear `app/schemas/token.py` (`Token`, `TokenPayload`).
   - [x] Crear `app/schemas/user.py` (`UserBase`, `UserCreate`, `UserUpdate`, `UserResponse` con `from_attributes=True`).
-- [ ] **1.4. Servicio de Autenticación y Usuarios (`app/services/auth_service.py`)**:
-  - [ ] Lógica de registro de usuario (verificar email único, hashear contraseña).
-  - [ ] Lógica de autenticación (validar credenciales y estado `is_active`).
-- [ ] **1.5. Dependencia de Usuario Actual (`app/api/deps.py`)**:
-  - [ ] Implementar `get_current_user` con `OAuth2PasswordBearer` que valide el JWT y retorne la entidad `User`.
-- [ ] **1.6. Endpoints de Autenticación (`app/api/v1/auth.py`)**:
-  - [ ] `POST /api/v1/auth/register` — Registro de nuevos usuarios.
-  - [ ] `POST /api/v1/auth/login` — Inicio de sesión y entrega de Access Token JWT.
-  - [ ] `GET /api/v1/auth/me` — Obtener datos del usuario autenticado.
+- [x] **1.4. Servicio de Autenticación y Usuarios (`app/services/auth_service.py`)**:
+  - [x] Lógica de registro de usuario (verificar email único, hashear contraseña).
+  - [x] Lógica de autenticación (validar credenciales y estado `is_active`).
+- [x] **1.5. Dependencia de Usuario Actual (`app/api/deps.py`)**:
+  - [x] Implementar `get_current_user` con `HTTPBearer` que valide el JWT y retorne la entidad `User`.
+- [x] **1.6. Endpoints de Autenticación (`app/api/v1/auth.py`)**:
+  - [x] `POST /api/v1/auth/register` — Registro de nuevos usuarios.
+  - [x] `POST /api/v1/auth/login` — Inicio de sesión y entrega de Access Token JWT.
+  - [x] `GET /api/v1/auth/me` — Obtener datos del usuario autenticado.
 
 ---
 

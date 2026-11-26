@@ -10,14 +10,14 @@ from app.models.base import UUIDTimestampMixin
 
 
 class CategoryType(StrEnum):
-    """Tipos válidos de categoría financiera."""
+    """Valid financial category types."""
 
     INCOME = "INCOME"
     EXPENSE = "EXPENSE"
 
 
 class Category(UUIDTimestampMixin, Base):
-    """Categoría para clasificar ingresos o gastos de un usuario."""
+    """Category used to classify a user's income or expenses."""
 
     __tablename__ = "categories"
 
