@@ -1,10 +1,11 @@
 from functools import lru_cache
 
+from pydantic import computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Configuración global de la aplicación validada con Pydantic Settings."""
+    """Global application configuration validated with Pydantic Settings."""
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -13,20 +14,28 @@ class Settings(BaseSettings):
     )
 
     ENVIRONMENT: str = "development"
-    POSTGRES_USER: str = "postgres"
-    POSTGRES_PASSWORD: str = "postgres"
-    POSTGRES_DB: str = "tracker_finance"
-    POSTGRES_HOST: str = "localhost"
-    POSTGRES_PORT: int = 5432
-    DATABASE_URL: str = "postgresql+psycopg://postgres:postgres@localhost:5432/tracker_finance"
+    POSTGRES_USER: str
+    POSTGRES_PASSWORD: str
+    POSTGRES_DB: str
+    POSTGRES_HOST: str
+    POSTGRES_PORT: int
 
     SECRET_KEY: str
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
+    @computed_field
+    @property
+    def DATABASE_URL(self) -> str:
+        """Build the PostgreSQL connection URL dynamically from .env variables."""
+        return (
+            f"postgresql+psycopg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}"
+            f"@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
+        )
+
 
 @lru_cache
 def get_settings() -> Settings:
-    """Retorna una instancia en caché de la configuración para no releer el disco en cada petición."""
+    """Return a cached settings instance to avoid re-reading disk on every request."""
     return Settings()
 
 
