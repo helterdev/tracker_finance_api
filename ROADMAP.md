@@ -50,20 +50,20 @@ Garantizar que cada petición esté autenticada y preparada para el aislamiento 
 
 Gestión de cuentas del usuario (Banco, Efectivo, Ahorros, etc.) asegurando aislamiento por `user_id`.
 
-- [ ] **2.1. Esquemas de Cuenta (`app/schemas/account.py`)**:
-  - [ ] `AccountBase`, `AccountCreate` (con saldo inicial `Decimal`), `AccountUpdate` (nombre y moneda), `AccountResponse`.
-- [ ] **2.2. Servicio de Cuentas (`app/services/account_service.py`)**:
-  - [ ] Crear cuenta asociada a `current_user.id`.
-  - [ ] Listar todas las cuentas del usuario autenticado.
-  - [ ] Obtener detalle de una cuenta validando pertenencia (`404 Not Found` si no existe o no pertenece al usuario).
-  - [ ] Actualizar nombre/moneda de la cuenta.
-  - [ ] Eliminar cuenta del usuario.
-- [ ] **2.3. Endpoints de Cuentas (`app/api/v1/accounts.py`)**:
-  - [ ] `POST /api/v1/accounts`
-  - [ ] `GET /api/v1/accounts`
-  - [ ] `GET /api/v1/accounts/{account_id}`
-  - [ ] `PATCH /api/v1/accounts/{account_id}`
-  - [ ] `DELETE /api/v1/accounts/{account_id}`
+- [x] **2.1. Esquemas de Cuenta (`app/schemas/account.py`)**:
+  - [x] `AccountBase`, `AccountCreate` (con saldo inicial `Decimal`), `AccountUpdate` (nombre y moneda), `AccountResponse`.
+- [x] **2.2. Servicio de Cuentas (`app/services/account_service.py`)**:
+  - [x] Crear cuenta asociada a `current_user.id`.
+  - [x] Listar todas las cuentas del usuario autenticado.
+  - [x] Obtener detalle de una cuenta validando pertenencia (`404 Not Found` si no existe o no pertenece al usuario).
+  - [x] Actualizar nombre/moneda de la cuenta.
+  - [x] Eliminar cuenta del usuario.
+- [x] **2.3. Endpoints de Cuentas (`app/api/v1/accounts.py`)**:
+  - [x] `POST /api/v1/accounts`
+  - [x] `GET /api/v1/accounts`
+  - [x] `GET /api/v1/accounts/{account_id}`
+  - [x] `PATCH /api/v1/accounts/{account_id}`
+  - [x] `DELETE /api/v1/accounts/{account_id}`
 
 ---
 
